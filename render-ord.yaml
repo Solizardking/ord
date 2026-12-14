@@ -1,0 +1,18 @@
+services:
+  - type: pserv
+    name: lean-ord-mainnet
+    runtime: docker
+    plan: 2c-4g
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    numInstances: 1
+    disk:
+      name: lean-ord-mainnet-data
+      mountPath: /var/data
+      sizeGB: 1500
+    envVars:
+      - key: ORD_NETWORK
+        value: mainnet
+      - key: PORT
+        value: "10000"
