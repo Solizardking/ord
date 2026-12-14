@@ -1,0 +1,18 @@
+services:
+  - type: pserv
+    name: lean-ord-alchemy-pilot
+    runtime: docker
+    plan: 1c-2g
+    dockerfilePath: ./deploy/alchemy/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    numInstances: 1
+    disk:
+      name: lean-ord-alchemy-pilot-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: ALCHEMY_BITCOIN_KEY
+        sync: false
+      - key: PORT
+        value: "10000"
